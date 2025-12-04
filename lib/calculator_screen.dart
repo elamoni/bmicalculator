@@ -85,8 +85,26 @@ String categoryResult (double bmi){
     if (bmi <25) return "Normal";
     if (bmi <30) return "Overweight";
     return "Obese";
-
 }
+////////////BMI result color function
+  Color getBmiColor(String category) {
+    switch (category) {
+      case "Underweight":
+        return Colors.blue;
+      case "Normal":
+        return Colors.green;
+      case "Overweight":
+        return Colors.orange;
+      case "Obese":
+        return Colors.red;
+      default:
+        return Colors.black;
+    }
+  }
+
+  ///
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -191,19 +209,22 @@ String categoryResult (double bmi){
         /////////////
 
         const SizedBox(height: 16),
+
         Text(
           "BMI Result $_bmiResult",
           style: TextStyle(
-            color: Colors.green,   // change color here
+            color: category == null ? Colors.black : getBmiColor(category!),   // change color here
             fontSize: 16,         // optional
           ),
         ),
         const SizedBox(height: 16),
+
+
         if (category != null)
           Text(
             "BMI Result $category",
             style: TextStyle(
-              color: Colors.black, // change color here
+              color: getBmiColor(category!), // change color here
               fontSize: 16,        // optional
             ),
           ),
